@@ -20,7 +20,7 @@ function val(p) {
   return "";
 }
 const yaml = x => "'" + String(x ?? "").replace(/'/g, "''").replace(/\r?\n/g, " ") + "'";
-const slugify = x => String(x || "").toLowerCase().trim().replace(/[^a-z0-9\-_\\u0600-\\u06ff]+/g, "-").replace(/^-+|-+$/g, "");
+const slugify = x => String(x || "").toLowerCase().trim().replace(/[^\p{L}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "");
 function rich(a) {
   return (a || []).map(x => {
     let s = x.plain_text || x.text?.content || "";
