@@ -21,7 +21,7 @@ jobs:
       - name: Sync published Notion articles
         run: node scripts/sync-notion.mjs
         env:
-          NOTION_TOKEN: \${{ secrets.NOTION_TOKEN }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_DATA_SOURCE_ID: "4401c5c9-c70e-815d-87fd-000bb58bf828"
       - name: Commit changes
         run: |
